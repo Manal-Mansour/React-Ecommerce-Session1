@@ -1,15 +1,17 @@
-import Carousel from "./components/Carousel";
 import "./App.css";
+import ButtonCat from "./components/ButtonCat";
+import Carousel from "./components/Carousel";
+
 import Navbar from "./components/Navbar";
-import Product from "./components/Product";
-import { Routes, Route, Link } from "react-router-dom";
-import SelectedCard from "./components/SelectedCard";
-import CategoryElements from "./components/CategoryElements";
+import Products from "./components/Products";
+import SingleItem from "./components/SingleItem";
+import { Route, Routes, Link } from "react-router-dom";
 
 function App() {
   return (
     <div>
       <Navbar />
+      <ButtonCat />
       <Routes>
         <Route
           path="/"
@@ -17,16 +19,37 @@ function App() {
             <>
               <Carousel />
 
-              <Product />
+              <Products />
             </>
           }
         ></Route>
 
         <Route
-          path="/AboutUs"
-          element={<h1>Hello WHO ARE WE PAGE </h1>}
+          path="/products"
+          element={
+            <>
+              <Carousel />
+              <Products />
+            </>
+          }
         ></Route>
-        <Route path={"/:id"} element={<SelectedCard />} />
+
+        <Route
+          path="/Contact"
+          element={
+            <>
+              <h1> This is Contact Us Page</h1>
+            </>
+          }
+        ></Route>
+        <Route
+          path="/:id"
+          element={
+            <>
+              <SingleItem />
+            </>
+          }
+        ></Route>
       </Routes>
     </div>
   );
